@@ -29,15 +29,15 @@ export default function ResultsLineChart({ data }) {
                 domain={[3, 4]}
             />
 
-            <Tooltip />
+            {/* <Tooltip /> */}
 
             <Line
                 type="natural"
                 dataKey="gpa"
-                stroke="#2563eb"
-                strokeWidth={3}
-                dot={{ r: 4 }}
-                activeDot={{ r: 6 }}
+                stroke="#ff7a26"
+                strokeWidth={2}
+                dot={{ r: 3 }}
+                activeDot={{ r: 4 }}
             />
         </LineChart>
     </ResponsiveContainer>
