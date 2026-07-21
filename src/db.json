@@ -1,0 +1,595 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "admissionNumber": "SWE/2024/001",
+      "name": "John Doe",
+      "email": "john.doe@student.mmu.ac.ke",
+      "phone": "+254712345678",
+      "gender": "Male",
+      "dob": "2004-03-15",
+      "nationalId": "40123456",
+      "address": "Nairobi",
+      "course": "Software Engineering",
+      "year": 2,
+      "semester": 1,
+      "attemptedUnits": 28,
+      "registeredUnits": 7,
+      "supplementaryUnits": 0,
+      "resultsSummary": {
+        "cgpa": 3.48,
+        "averageGrade": "B+",
+        "totalUnits": 40,
+        "passedUnits": 37,
+        "supplementaryUnits": 2,
+        "failedUnits": 1,
+
+        "semesterPerformance": [
+          {
+            "semester": "Y1S1",
+            "gpa": 3.12
+          },
+          {
+            "semester": "Y1S2",
+            "gpa": 3.41
+          },
+          {
+            "semester": "Y2S1",
+            "gpa": 2.94
+          },
+          {
+            "semester": "Y2S2",
+            "gpa": 3.36
+          },
+          {
+            "semester": "Y3S1",
+            "gpa": 3.71
+          },
+          {
+            "semester": "Y3S2",
+            "gpa": 3.22
+          },
+          {
+            "semester": "Y4S1",
+            "gpa": 3.64
+          },
+          {
+            "semester": "Y4S2",
+            "gpa": 3.47
+          }
+        ]
+      }
+    }
+  ],
+
+  "feeAccounts": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "academicYear": "2026/2027",
+      "semester": 1,
+      "invoice": 85000,
+      "paid": 55000,
+      "balance": 30000
+    },
+    {
+      "id": 2,
+      "studentId": 1,
+      "academicYear": "2026/2027",
+      "semester": 2,
+      "invoice": 90000,
+      "paid": 90000,
+      "balance": 0
+    },
+    {
+      "id": 3,
+      "studentId": 1,
+      "academicYear": "2026/2027",
+      "semester": 1,
+      "invoice": 85000,
+      "paid": 45000,
+      "balance": 40000
+    }
+  ],
+
+  "payments": [
+  {
+    "id": 1,
+    "studentId": 1,
+    "amount": 20000,
+    "method": "M-Pesa",
+    "receipt": "RCPT001",
+    "date": "2026-01-10"
+  },
+  {
+    "id": 2,
+    "studentId": 1,
+    "amount": 15000,
+    "method": "Bank",
+    "receipt": "RCPT002",
+    "date": "2026-02-05"
+  },
+  {
+    "id": 3,
+    "studentId": 1,
+    "amount": 20000,
+    "method": "M-Pesa",
+    "receipt": "RCPT003",
+    "date": "2026-03-18"
+  },
+
+  {
+    "id": 4,
+    "studentId": 1,
+    "amount": 30000,
+    "method": "Bank",
+    "receipt": "RCPT004",
+    "date": "2026-01-08"
+  },
+  {
+    "id": 5,
+    "studentId": 1,
+    "amount": 25000,
+    "method": "M-Pesa",
+    "receipt": "RCPT005",
+    "date": "2026-02-12"
+  },
+  {
+    "id": 6,
+    "studentId": 1,
+    "amount": 20000,
+    "method": "Bank",
+    "receipt": "RCPT006",
+    "date": "2026-03-15"
+  },
+  {
+    "id": 7,
+    "studentId": 1,
+    "amount": 15000,
+    "method": "M-Pesa",
+    "receipt": "RCPT007",
+    "date": "2026-04-20"
+  },
+
+  {
+    "id": 8,
+    "studentId": 1,
+    "amount": 15000,
+    "method": "M-Pesa",
+    "receipt": "RCPT008",
+    "date": "2026-01-14"
+  },
+  {
+    "id": 9,
+    "studentId": 1,
+    "amount": 15000,
+    "method": "Bank",
+    "receipt": "RCPT009",
+    "date": "2026-02-16"
+  },
+  {
+    "id": 10,
+    "studentId": 1,
+    "amount": 15000,
+    "method": "M-Pesa",
+    "receipt": "RCPT010",
+    "date": "2026-03-25"
+  },
+
+  {
+    "id": 11,
+    "studentId": 1,
+    "amount": 25000,
+    "method": "M-Pesa",
+    "receipt": "RCPT011",
+    "date": "2026-01-12"
+  },
+  {
+    "id": 12,
+    "studentId": 1,
+    "amount": 25000,
+    "method": "Bank",
+    "receipt": "RCPT012",
+    "date": "2026-02-28"
+  },
+
+  {
+    "id": 13,
+    "studentId": 1,
+    "amount": 10000,
+    "method": "Cash",
+    "receipt": "RCPT013",
+    "date": "2026-01-09"
+  },
+  {
+    "id": 14,
+    "studentId": 1,
+    "amount": 20000,
+    "method": "M-Pesa",
+    "receipt": "RCPT014",
+    "date": "2026-02-18"
+  },
+  {
+    "id": 15,
+    "studentId": 1,
+    "amount": 15000,
+    "method": "Bank",
+    "receipt": "RCPT015",
+    "date": "2026-04-03"
+  },
+
+  {
+    "id": 16,
+    "studentId": 1,
+    "amount": 30000,
+    "method": "Bank",
+    "receipt": "RCPT016",
+    "date": "2026-01-11"
+  },
+  {
+    "id": 17,
+    "studentId": 1,
+    "amount": 30000,
+    "method": "M-Pesa",
+    "receipt": "RCPT017",
+    "date": "2026-02-22"
+  },
+  {
+    "id": 18,
+    "studentId": 1,
+    "amount": 25000,
+    "method": "Bank",
+    "receipt": "RCPT018",
+    "date": "2026-04-08"
+  },
+  {
+  "id": 19,
+  "studentId": 1,
+  "amount": 10000,
+  "method": "M-Pesa",
+  "receipt": "RCPT019",
+  "date": "2026-04-15"
+},
+{
+  "id": 20,
+  "studentId": 1,
+  "amount": 20000,
+  "method": "Bank",
+  "receipt": "RCPT020",
+  "date": "2026-05-02"
+},
+{
+  "id": 21,
+  "studentId": 1,
+  "amount": 15000,
+  "method": "Cash",
+  "receipt": "RCPT021",
+  "date": "2026-05-18"
+},
+{
+  "id": 22,
+  "studentId": 1,
+  "amount": 25000,
+  "method": "M-Pesa",
+  "receipt": "RCPT022",
+  "date": "2026-06-01"
+},
+{
+  "id": 23,
+  "studentId": 1,
+  "amount": 30000,
+  "method": "Bank",
+  "receipt": "RCPT023",
+  "date": "2026-06-16"
+},
+{
+  "id": 24,
+  "studentId": 1,
+  "amount": 12000,
+  "method": "M-Pesa",
+  "receipt": "RCPT024",
+  "date": "2026-07-04"
+},
+{
+  "id": 25,
+  "studentId": 1,
+  "amount": 18000,
+  "method": "Bank",
+  "receipt": "RCPT025",
+  "date": "2026-07-19"
+},
+{
+  "id": 26,
+  "studentId": 1,
+  "amount": 15000,
+  "method": "Cash",
+  "receipt": "RCPT026",
+  "date": "2026-08-03"
+},
+{
+  "id": 27,
+  "studentId": 1,
+  "amount": 20000,
+  "method": "M-Pesa",
+  "receipt": "RCPT027",
+  "date": "2026-08-21"
+},
+{
+  "id": 28,
+  "studentId": 1,
+  "amount": 25000,
+  "method": "Bank",
+  "receipt": "RCPT028",
+  "date": "2026-09-05"
+},
+{
+  "id": 29,
+  "studentId": 1,
+  "amount": 10000,
+  "method": "Cash",
+  "receipt": "RCPT029",
+  "date": "2026-09-18"
+},
+{
+  "id": 30,
+  "studentId": 1,
+  "amount": 30000,
+  "method": "M-Pesa",
+  "receipt": "RCPT030",
+  "date": "2026-10-02"
+},
+{
+  "id": 31,
+  "studentId": 1,
+  "amount": 22000,
+  "method": "Bank",
+  "receipt": "RCPT031",
+  "date": "2026-10-15"
+},
+{
+  "id": 32,
+  "studentId": 1,
+  "amount": 18000,
+  "method": "M-Pesa",
+  "receipt": "RCPT032",
+  "date": "2026-11-01"
+},
+{
+  "id": 33,
+  "studentId": 1,
+  "amount": 15000,
+  "method": "Cash",
+  "receipt": "RCPT033",
+  "date": "2026-11-14"
+},
+{
+  "id": 34,
+  "studentId": 1,
+  "amount": 25000,
+  "method": "Bank",
+  "receipt": "RCPT034",
+  "date": "2026-11-29"
+},
+{
+  "id": 35,
+  "studentId": 1,
+  "amount": 20000,
+  "method": "M-Pesa",
+  "receipt": "RCPT035",
+  "date": "2026-12-08"
+},
+{
+  "id": 36,
+  "studentId": 1,
+  "amount": 10000,
+  "method": "Bank",
+  "receipt": "RCPT036",
+  "date": "2026-12-18"
+},
+{
+  "id": 37,
+  "studentId": 1,
+  "amount": 30000,
+  "method": "M-Pesa",
+  "receipt": "RCPT037",
+  "date": "2027-01-09"
+},
+{
+  "id": 38,
+  "studentId": 1,
+  "amount": 25000,
+  "method": "Cash",
+  "receipt": "RCPT038",
+  "date": "2027-01-22"
+},
+{
+  "id": 39,
+  "studentId": 1,
+  "amount": 20000,
+  "method": "Bank",
+  "receipt": "RCPT039",
+  "date": "2027-02-11"
+},
+{
+  "id": 40,
+  "studentId": 1,
+  "amount": 15000,
+  "method": "M-Pesa",
+  "receipt": "RCPT040",
+  "date": "2027-02-28"
+}
+],
+
+  "units": [
+    {
+      "id": 101,
+      "code": "SWE2201",
+      "name": "Database Systems",
+      "creditHours": 3,
+      "year": 2,
+      "semester": 1
+    },
+    {
+      "id": 102,
+      "code": "SWE2202",
+      "name": "Operating Systems",
+      "creditHours": 3,
+      "year": 2,
+      "semester": 1
+    },
+    {
+      "id": 103,
+      "code": "SWE2203",
+      "name": "Computer Networks",
+      "creditHours": 3,
+      "year": 2,
+      "semester": 1
+    },
+    {
+      "id": 104,
+      "code": "SWE2204",
+      "name": "Software Engineering II",
+      "creditHours": 4,
+      "year": 2,
+      "semester": 1
+    },
+    {
+      "id": 105,
+      "code": "SWE2205",
+      "name": "Web Application Development",
+      "creditHours": 3,
+      "year": 2,
+      "semester": 1
+    }
+  ],
+
+  "registrations": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "unitId": 101,
+      "status": "Registered"
+    },
+    {
+      "id": 2,
+      "studentId": 1,
+      "unitId": 102,
+      "status": "Registered"
+    },
+    {
+      "id": 3,
+      "studentId": 1,
+      "unitId": 103,
+      "status": "Registered"
+    },
+    {
+      "id": 4,
+      "studentId": 1,
+      "unitId": 101,
+      "status": "Registered"
+    },
+    {
+      "id": 5,
+      "studentId": 1,
+      "unitId": 104,
+      "status": "Registered"
+    }
+  ],
+
+  "results": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "unitId": 101,
+      "marks": 82,
+      "grade": "A-"
+    },
+    {
+      "id": 2,
+      "studentId": 1,
+      "unitId": 102,
+      "marks": 76,
+      "grade": "B+"
+    },
+    {
+      "id": 3,
+      "studentId": 1,
+      "unitId": 103,
+      "marks": 71,
+      "grade": "B"
+    },
+    {
+      "id": 4,
+      "studentId": 1,
+      "unitId": 101,
+      "marks": 91,
+      "grade": "A"
+    },
+    {
+      "id": 5,
+      "studentId": 1,
+      "unitId": 104,
+      "marks": 68,
+      "grade": "B-"
+    }
+  ],
+
+  "hostels": [
+    {
+      "id": 1,
+      "block": "A",
+      "room": "A101",
+      "capacity": 2,
+      "occupied": 2,
+      "gender": "Male"
+    },
+    {
+      "id": 2,
+      "block": "A",
+      "room": "A102",
+      "capacity": 2,
+      "occupied": 1,
+      "gender": "Male"
+    },
+    {
+      "id": 3,
+      "block": "B",
+      "room": "B201",
+      "capacity": 2,
+      "occupied": 1,
+      "gender": "Female"
+    },
+    {
+      "id": 4,
+      "block": "B",
+      "room": "B202",
+      "capacity": 4,
+      "occupied": 3,
+      "gender": "Female"
+    }
+  ],
+
+  "bookings": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "hostelId": 1,
+      "academicYear": "2026/2027",
+      "status": "Confirmed"
+    },
+    {
+      "id": 2,
+      "studentId": 2,
+      "hostelId": 3,
+      "academicYear": "2026/2027",
+      "status": "Confirmed"
+    },
+    {
+      "id": 3,
+      "studentId": 3,
+      "hostelId": 2,
+      "academicYear": "2026/2027",
+      "status": "Pending"
+    }
+  ]
+}
