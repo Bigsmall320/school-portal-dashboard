@@ -3,9 +3,23 @@ import Placeholder from '../components/ui/Placeholder.jsx'
 import getPayments from '../api/payments.js'
 import { useEffect, useState } from 'react'
 import { MdDownload } from 'react-icons/md';
+import usePagination from '../hooks/usePagination.jsx'
+import Pagination from '../components/ui/Pagination.jsx'
+import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 
 export default function Financials() {
     const [payments, setPayments] = useState([]);
+
+    const {
+        currentPage,
+        setCurrentPage,
+        totalPages,
+        startIndex,
+        endIndex,
+        currentRecords,
+        totalRecords,
+        recordsPerPage
+    } = usePagination(payments, 20);
 
     useEffect(() => {
         async function fetchPayments() {
@@ -27,8 +41,9 @@ export default function Financials() {
                     title="Financials"
                     description="An overview of your financial portfolio at a glance."
                 />
-                <button className="mb-1 rounded-lg bg-surface px-2 py-2 hover:bg-primary-dark">
-                    <MdDownload className="inline-block mr-2" />
+                <button className="mb-1 rounded-lg bg-surface px-2 py-2 hover:bg-surface-2 text-muted">
+                    <MdDownload className="inline-block mr-2 text-base" />
+                    Export csv
                 </button>
             </div>
 
@@ -44,11 +59,11 @@ export default function Financials() {
                         </tr>
                     </thead>
                     <tbody className="surface divide-y surface-2">
-                        {payments.map((payment) => (
+                        {currentRecords.map((payment) => (
                             <tr key={payment.id} className="border-border font-geist">
                                 <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.id}</td>
                                 <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.receipt}</td>
-                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.amount}</td>
+                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{new Intl.NumberFormat("en-Ke").format(payment.amount)}</td>
                                 <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.method}</td>
                                 <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.date}</td>
                             </tr>
@@ -56,6 +71,15 @@ export default function Financials() {
                     </tbody>
                 </table>
             </div>
+
+            <Pagination
+                    currentPage={currentPage}
+                    startIndex={startIndex}
+                    endIndex={endIndex}
+                    totalRecords={totalRecords}
+                    totalPages={totalPages}
+                    onPageChange={setCurrentPage}
+                />
         </>
     )
 }
