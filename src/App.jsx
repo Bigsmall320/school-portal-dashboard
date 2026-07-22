@@ -6,6 +6,7 @@ import NotFound from './pages/NotFound.jsx'
 import Financials from './pages/Financials.jsx'
 import Academics from './pages/Academics.jsx'
 import Accommodation from './pages/Accommodation.jsx'
+import UnitRegistration from './pages/UnitRegistration.jsx'
 
 // Route table for the whole app.
 // Everything nested under AppLayout renders inside its <Outlet/> (sidebar + header stay put).
@@ -14,8 +15,9 @@ export default function App() {
     <Routes>
       <Route element={<AppLayout />}>
         <Route index element={<Dashboard />} />
-        <Route path="financial" element={<Financials />} />
+        <Route path="financials" element={<Financials />} />
         <Route path="academics" element={<Academics />} />
+        <Route path="unitRegistration" element={<UnitRegistration />} />
         <Route path="accommodation" element={<Accommodation />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />

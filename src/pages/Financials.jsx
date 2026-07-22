@@ -94,6 +94,7 @@ export default function Financials() {
                     </tbody>
                 </table>
             </div>
+            {/* TODO: add stats fields in cards */}
 
             <Pagination
                     currentPage={currentPage}
