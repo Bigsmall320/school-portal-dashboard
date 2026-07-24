@@ -1,4 +1,4 @@
- const URL = 'http://localhost:3001/students';
+ const URL = 'http://localhost:3000/students';
 
  export default async function getStudent(id) {
     try {

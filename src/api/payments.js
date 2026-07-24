@@ -1,4 +1,4 @@
-const url = "http://localhost:3001/payments";
+const url = "http://localhost:3000/payments";
 
 export default async function getPayments(studentId) {
     try {

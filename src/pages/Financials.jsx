@@ -97,13 +97,13 @@ export default function Financials() {
             {/* TODO: add stats fields in cards */}
 
             <Pagination
-                    currentPage={currentPage}
-                    startIndex={startIndex}
-                    endIndex={endIndex}
-                    totalRecords={totalRecords}
-                    totalPages={totalPages}
-                    onPageChange={setCurrentPage}
-                />
+                currentPage={currentPage}
+                startIndex={startIndex}
+                endIndex={endIndex}
+                totalRecords={totalRecords}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+            />
         </>
     )
 }
