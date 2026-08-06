@@ -29,7 +29,10 @@ export default function Dashboard() {
     async function fetchStudent() {
       try {
         const studentData = await getStudent(1);
+        const studentData1 = await getBackendStudent(1);
+        console.log("Student:", studentData1)
         setStudent(studentData);
+        setStudent1(studentData1);
       } catch (error) {
         console.error('Error fetching student data:', error);
       }
@@ -103,7 +106,7 @@ export default function Dashboard() {
             <h2 className="text-lg font-geist font-light">Biodata</h2>
           </div>
           {student && (
-            <Biodata student={student} />
+            <Biodata student={student.data} />
           )}
         </Card>
       </div>

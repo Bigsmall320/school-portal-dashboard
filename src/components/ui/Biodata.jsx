@@ -8,6 +8,5 @@ export default function Biodata({ student }) {
             <p className="text-muted font-light"><strong>Address:</strong> {student?.address}</p>
             {/* TODO: Add a button to edit biodata and a modal to update the biodata. The modal should have a form with input fields for each biodata field and a submit button to save the changes. The form should validate the input fields and display error messages for invalid inputs. The modal should also have a cancel button to close the modal without saving changes. */}
         </div>
-        
     );
 }
