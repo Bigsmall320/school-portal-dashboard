@@ -2,6 +2,7 @@ import PageHeader from '../components/ui/PageHeader.jsx'
 import Placeholder from '../components/ui/Placeholder.jsx'
 import Card from '../components/ui/card.jsx'
 import getStudent from '../api/student.js'
+import { useAuth } from '../components/context/AuthContext.jsx';
 import { useEffect, useState } from 'react'
 import ResultsLineChart from '../components/ui/ResultsLineChart.jsx'
 import Biodata from '../components/ui/Biodata.jsx'
@@ -24,15 +25,13 @@ import {
 
 export default function Dashboard() {
   const [student, setStudent] = useState(null);
+  const { accessToken } = useAuth();
   
   useEffect(() => {
     async function fetchStudent() {
       try {
-        const studentData = await getStudent(1);
-        const studentData1 = await getBackendStudent(1);
-        console.log("Student:", studentData1)
-        setStudent(studentData);
-        setStudent1(studentData1);
+        const studentData = await getStudent(accessToken);
+        setStudent(studentData.data);
       } catch (error) {
         console.error('Error fetching student data:', error);
       }
@@ -58,7 +57,7 @@ export default function Dashboard() {
           </div>
           {student && (
             <p className="font-normal text-4xl text-primary">
-              {student.attemptedUnits}
+              {student.failedUnits.length + student.passedUnits.length}
             </p>
           )}
         </Card>
@@ -71,7 +70,7 @@ export default function Dashboard() {
           
           {student && (
             <p className="font-normal text-4xl text-primary">
-              {student.registeredUnits}
+              {student.activeUnits.length}
             </p>
           )}
         </Card>
@@ -83,7 +82,7 @@ export default function Dashboard() {
           </div>
           {student && (
             <p className="font-normal text-4xl text-primary">
-              {student.supplementaryUnits}
+              {student.failedUnits.length}
             </p>
           )}
         </Card>
@@ -106,7 +105,7 @@ export default function Dashboard() {
             <h2 className="text-lg font-geist font-light">Biodata</h2>
           </div>
           {student && (
-            <Biodata student={student.data} />
+            <Biodata student={student.studentProfile} />
           )}
         </Card>
       </div>
