@@ -1,6 +1,7 @@
 import PageHeader from '../components/ui/PageHeader.jsx'
 import Placeholder from '../components/ui/Placeholder.jsx'
 import getPayments from '../api/payments.js'
+import { useAuth } from '../components/context/AuthContext.jsx'
 import { useEffect, useState } from 'react'
 import { MdDownload } from 'react-icons/md';
 import usePagination from '../hooks/usePagination.jsx'
@@ -10,6 +11,8 @@ import exportCSV from "../utils/exportCSV.js"
 
 export default function Financials() {
     const [payments, setPayments] = useState([]);
+    const { accessToken } = useAuth();
+
     const headers = [
         "Receipt",
         "Date",
@@ -37,8 +40,9 @@ export default function Financials() {
     useEffect(() => {
         async function fetchPayments() {
             try {
-                const paymentsData = await getPayments(1);
-                setPayments(paymentsData);
+                const paymentsData = await getPayments(accessToken);
+                // console.log("Payments: ",paymentsData);
+                setPayments(paymentsData.data.paymentHistory);
             } catch (error) {
                 console.error('Error fetching payments:', error);
             }
@@ -82,13 +86,13 @@ export default function Financials() {
                         </tr>
                     </thead>
                     <tbody className="surface divide-y surface-2">
-                        {currentRecords.map((payment) => (
-                            <tr key={payment.id} className="border-border font-geist">
-                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.id}</td>
-                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.receipt}</td>
-                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{new Intl.NumberFormat("en-Ke").format(payment.amount)}</td>
-                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.method}</td>
-                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.date}</td>
+                        {currentRecords.map((payment, index) => (
+                            <tr key={payment.payment_id} className="border-border font-geist">
+                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{index + 1}</td>
+                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.receipt_number}</td>
+                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{new Intl.NumberFormat("en-Ke").format(payment.payment_amount)}</td>
+                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.payment_method}</td>
+                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{payment.payment_date}</td>
                             </tr>
                         ))}
                     </tbody>
