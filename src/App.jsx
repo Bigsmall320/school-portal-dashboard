@@ -1,5 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
+import ProtectedRoute from './components/protectedRoute.jsx'
 import AppLayout from './components/layout/AppLayout.jsx'
+import Login from './pages/Login.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Settings from './pages/Settings.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -13,15 +15,20 @@ import Results from './pages/Results.jsx'
 export default function App() {
   return (
     <Routes>
-      <Route element={<AppLayout />}>
-        <Route index element={<Dashboard />} />
-        <Route path="financials" element={<Financials />} />
-        <Route path="academics/unit-registration" element={<UnitRegistration />} />
-        <Route path="academics/provisional-results" element={<Results />} />
-        <Route path="accommodation" element={<Accommodation />} />
-        <Route path="settings" element={<Settings />} />
-        <Route path="*" element={<NotFound />} />
+      <Route index element={<Login />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="financials" element={<Financials />} />
+          <Route path="academics/unit-registration" element={<UnitRegistration />} />
+          <Route path="academics/provisional-results" element={<Results />} />
+          <Route path="accommodation" element={<Accommodation />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
       </Route>
+
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }

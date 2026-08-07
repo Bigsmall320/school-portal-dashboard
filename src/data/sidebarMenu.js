@@ -4,7 +4,7 @@ const sidebarMenu = [
   {
     title: "Dashboard",
     icon: HomeIcon,
-    path: "/",
+    path: "/dashboard",
   },
   {
     title: "Financials",
