@@ -2,15 +2,17 @@ import PageHeader from '../components/ui/PageHeader.jsx'
 import getStudent from '../api/student.js'
 import getResults from '../api/results.js'
 import { useState, useEffect } from 'react'
+import { useAuth } from '../components/context/AuthContext.jsx'
 import exportPDF from '../utils/exportPDF.JS'
 import { MdDownload } from 'react-icons/md';
 
 export default function Results() {
-    const [student, setStudent] = useState([]);
+    const [student, setStudent] = useState(null);
     const [results, setResults] = useState([]);
     const [filteredResults, setFilteredResults] = useState([]);
     const [selectedOption, setSelectedOption] = useState("");
     const [openTable, setOpenTable] = useState(false);
+    const { accessToken } = useAuth();
 
     const headers = [
         "Code",
@@ -28,28 +30,39 @@ export default function Results() {
     useEffect(() => {
         async function fetchStudent(){
             try{
-                // id should come from the login authentication token
-                const studentData = await getStudent(1);
-                setStudent(studentData);
+                const studentData = await getStudent(accessToken);
+                // console.log("Student: ", studentData);
+                setStudent(studentData.data);
+
             } catch(error) {
-                console.log('Error fetching student')
+                console.log('Error fetching student', error)
             }
         }
 
+        fetchStudent();
+    }, [accessToken])
+
+    useEffect(() => {
         async function fetchResults(){
             try{
-                const resultsData = await getResults(1);
-                setResults(resultsData);
+                const studentId = student.studentProfile.student_id;
+                console.log("Id: ", studentId);
+                const resultsData = await getResults(studentId, accessToken);
+                // console.log("Results: ", resultsData);
+                setResults(resultsData.data);
             } catch(error){
-                console.log('Error fetching results')
+                console.log('Error fetching results', error);
             }
         }
-        
-        fetchStudent();
-        fetchResults();
-    },[])
 
-    const resultsSummary = student?.resultsSummary?.semesterPerformance ?? [];
+        if(student) {
+            fetchResults();
+        }
+    }, [student, accessToken])
+
+    console.log("Result:", results);
+    const semesterNames = Object.keys(results?.semestersResults ?? {});
+    console.log("Semester", semesterNames);
 
     return (
         <>
@@ -76,8 +89,8 @@ export default function Results() {
                     > 
                         <option value="">—Select Semester—</option>
                         {student && (
-                            resultsSummary.map((item, index) => (
-                                <option key={index} value={item.semester}>{item.semester}</option>
+                            semesterNames.map((item, index) => (
+                                <option key={index} value={item.toLowerCase()}>{item}</option>
                             ))
                         )}                    
                     </select>
@@ -90,9 +103,12 @@ export default function Results() {
 
                             // General implementation since data is not well normalised and structured
                             if(selectedOption){
-                                //filter results
-                                const filtered = results;
-                                setFilteredResults(filtered);
+                                // Filter results
+                                Object.entries(results?.semestersResults).forEach(([semester, result]) => {
+                                    if(semester.toLowerCase() === selectedOption) {
+                                        setFilteredResults(result);
+                                    }
+                                });
                             }
 
                             openTable ? setOpenTable(false) : setOpenTable(true);
@@ -131,12 +147,12 @@ export default function Results() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {filteredResults.map((result) => (
-                                            <tr key={result.id} className="border-border font-geist">
-                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.unitCode}</td>
-                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.unitName}</td>
-                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.marks}</td>
-                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.grade}</td>
+                                        {filteredResults.map((result, index) => (
+                                            <tr key={index} className="border-border font-geist">
+                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.unit_code}</td>
+                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.unit_name}</td>
+                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.result_marks}</td>
+                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.result_grade}</td>
                                             </tr>
                                         ))}
                                     </tbody>
