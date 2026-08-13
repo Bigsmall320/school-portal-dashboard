@@ -1,22 +1,25 @@
 import PageHeader from '../components/ui/PageHeader.jsx'
 import { useState, useEffect } from 'react'
+import { useAuth } from '../components/context/AuthContext.jsx'
 import getUnits from '../api/academics.js'
 import usePagination from '../hooks/usePagination.jsx'
 import Pagination from '../components/ui/Pagination.jsx'
-import patchRegistration from '../api/patchRegistration.js'
+import { registerUnit, dropUnit } from '../api/registrationUpdate.js'
 
 export default function UnitRegistration() {
     const [selectedOption, setSelectedOption] = useState("");
     const [units, setUnits] = useState([]);
     const [filteredUnits, setFilteredUnits] = useState([]);
     const [openTable, setOpenTable] = useState(false);
+    const { accessToken } = useAuth();
+    const [unitCategory, setUnitCategory] = useState("");
 
     useEffect(() => {
         async function fetchUnits(){
             try {
-                const unitsData = await getUnits(1);
-                console.log("Fetching Units")
-                setUnits(unitsData);
+                const unitsData = await getUnits(accessToken);
+                console.log("Units: ", unitsData);
+                setUnits(unitsData.data);
             } catch(error) {
                 console.error('Error fetching units', error);
             }
@@ -48,7 +51,7 @@ export default function UnitRegistration() {
                         </span>{" "}
                         then click the{" "}
                         <span className="font-semibold text-primary">
-                            Get unit(s)
+                            Get unit(s)/academics/unit-registration
                         </span>{" "}
                         button.
                     </>
@@ -73,19 +76,17 @@ export default function UnitRegistration() {
                         type="button"
                         className="mt-2 rounded-lg bg-primary px-4 py-2 hover:bg-primary-soft"
                         onClick={() => {
-                            if(!selectedOption) {
-                                return;
-                            }
+                            if(!selectedOption) return;
 
                             if(selectedOption === "course") {
-                                const filtered = units.filter(unit => unit.status === "Course");
-                                setFilteredUnits(filtered);
+                                setFilteredUnits(units.courseUnits);
+                                setUnitCategory("course");
                             } else if(selectedOption === "supplementary") {
-                                const filtered = units.filter(unit => unit.status === "Supplementary");
-                                setFilteredUnits(filtered);
-                            } else {
-                                const filtered = units.filter(unit => unit.status === "Retake");
-                                setFilteredUnits(filtered);
+                                setFilteredUnits(units.supplementaryUnits);
+                                setUnitCategory("supplementary");
+                            } else if(selectedOption === "retake"){
+                                setFilteredUnits(units.retakeUnits);
+                                setUnitCategory("retake");
                             }
 
                             openTable ? setOpenTable(false) : setOpenTable(true)
@@ -109,39 +110,31 @@ export default function UnitRegistration() {
                                 </thead>
                                 <tbody>
                                     {currentRecords.map((unit, index) => (
-                                        <tr key={unit.id} className="border-border font-geist">
+                                        <tr key={unit.unit_id} className="border-border font-geist">
                                             <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{startIndex + index + 1}</td>
-                                            <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{unit.unitCode}</td>
-                                            <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{unit.unitName}</td>
+                                            <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{unit.unit_code}</td>
+                                            <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{unit.unit_name}</td>
                                             <td className="px-6 py-1 text-sm text-bg whitespace-nowrap">
                                                 <button
                                                     type="button"
                                                     className={`rounded-xl border px-3 text-sm font-medium transition-colors
                                                         ${
-                                                            unit.taken
+                                                            unit.registration_status === 'REGISTERED'
                                                                 ? "border-amber-500 text-amber-600 hover:border-amber-600 hover:text-amber-700"
                                                                 : "border-green-500 text-green-600 hover:border-green-600 hover:text-green-700"
                                                         }`}
                                                     onClick={async (e) => {
                                                         e.preventDefault();
                                                         e.stopPropagation();
-                                                        
-                                                        const update = await patchRegistration(unit.id, !unit.taken);
-                                                        console.log('After patch', update);
 
-                                                        setFilteredUnits(prev =>
-                                                            prev.map(u =>
-                                                                u.id === update.id ? update : u
-                                                            )
-                                                        );
-                                                        setUnits(prev =>
-                                                            prev.map(u =>
-                                                                u.id === update.id ? update : u
-                                                            )
-                                                        );
+                                                        unit.registration_status === 'REGISTERED'
+                                                            ? await dropUnit(accessToken, unit.offering_id)
+                                                            : await registerUnit(accessToken, unit.offering_id, unitCategory)
+
+                                                        
                                                     }}
                                                 >
-                                                    {unit.taken ? "Drop" : "Take"}
+                                                    {unit.registration_status === 'REGISTERED' ? "Drop" : "Take"}
                                                 </button>
                                             </td>
                                         </tr>

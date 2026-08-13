@@ -60,9 +60,9 @@ export default function Results() {
         }
     }, [student, accessToken])
 
-    console.log("Result:", results);
+    // console.log("Result:", results);
     const semesterNames = Object.keys(results?.semestersResults ?? {});
-    console.log("Semester", semesterNames);
+    // console.log("Semester", semesterNames);
 
     return (
         <>

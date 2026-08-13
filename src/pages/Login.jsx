@@ -68,9 +68,9 @@ export default function Login() {
             login(data.user, data.accessToken);
 
             // Successful authentication TODO: remove these
-            console.log("Logged in user:", data);
+            // console.log("Logged in user:", data);
 
-            localStorage.setItem("accessToken", data.accessToken);
+            // localStorage.setItem("accessToken", data.accessToken);
 
             navigate("/dashboard");
         } catch(error) {
