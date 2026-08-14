@@ -127,11 +127,28 @@ export default function UnitRegistration() {
                                                         e.preventDefault();
                                                         e.stopPropagation();
 
-                                                        unit.registration_status === 'REGISTERED'
-                                                            ? await dropUnit(accessToken, unit.offering_id)
-                                                            : await registerUnit(accessToken, unit.offering_id, unitCategory)
+                                                        const isRegistered = unit.registration_status === 'REGISTERED';
 
-                                                        
+                                                        if(isRegistered) {
+                                                            await dropUnit(accessToken, unit.offering_id);
+                                                            alert("Unit dropped successfully.");
+                                                        } else {
+                                                            await registerUnit(accessToken, unit.offering_id, unitCategory);
+                                                            alert("Unit registered successfully");
+                                                        }
+
+                                                        setFilteredUnits(prev => 
+                                                            prev.map(u => 
+                                                                u.offering_id === unit.offering_id
+                                                                    ? {
+                                                                        ...u,
+                                                                        registration_status: isRegistered
+                                                                            ? 'DROPPED'
+                                                                            : 'REGISTERED'
+                                                                     }
+                                                                    : u
+                                                            )
+                                                        );
                                                     }}
                                                 >
                                                     {unit.registration_status === 'REGISTERED' ? "Drop" : "Take"}
