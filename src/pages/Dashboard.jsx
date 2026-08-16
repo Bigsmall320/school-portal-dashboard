@@ -38,7 +38,7 @@ export default function Dashboard() {
     }
 
     fetchStudent();
-  }, []);
+  }, [accessToken]);
 
   const resultsSummary = student?.resultsSummary?.semesterPerformance ?? [];
 

@@ -1,13 +1,17 @@
-import { createContext, useState, useEffect, useContext } from "react";
+import { createContext, useState, useContext } from "react";
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
+    const [user, setUser] = useState(() => {
+        const storedUser = localStorage.getItem("user");
+        return storedUser ? JSON.parse(storedUser) : null;
+    });
     const [accessToken, setAccessToken] = useState(() => localStorage.getItem("accessToken"));
 
     const login = (userData, token) => {
-        localStorage.setItem("accessToken", token)
+        localStorage.setItem("accessToken", token);
+        localStorage.setItem("user", JSON.stringify(userData));
 
         setUser(userData);
         setAccessToken(token);
@@ -15,6 +19,7 @@ export const AuthProvider = ({ children }) => {
 
     const logout = () => {
         localStorage.removeItem("accessToken");
+        localStorage.removeItem("user");
 
         setUser(null);
         setAccessToken(null);

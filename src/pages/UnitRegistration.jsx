@@ -18,7 +18,7 @@ export default function UnitRegistration() {
         async function fetchUnits(){
             try {
                 const unitsData = await getUnits(accessToken);
-                console.log("Units: ", unitsData);
+                // console.log("Units: ", unitsData);
                 setUnits(unitsData.data);
             } catch(error) {
                 console.error('Error fetching units', error);
@@ -26,7 +26,7 @@ export default function UnitRegistration() {
         }
 
         fetchUnits();
-    }, [])
+    }, [accessToken])
     
     const {
         currentPage,
@@ -130,8 +130,13 @@ export default function UnitRegistration() {
                                                         const isRegistered = unit.registration_status === 'REGISTERED';
 
                                                         if(isRegistered) {
-                                                            await dropUnit(accessToken, unit.offering_id);
-                                                            alert("Unit dropped successfully.");
+                                                            const result = confirm("Are you sure you want to drop this unit?");
+                                                            if(result) {
+                                                                await dropUnit(accessToken, unit.offering_id);
+                                                                alert("Unit dropped successfully.");
+                                                            } else {
+                                                                alert("Unit retained successfully.");
+                                                            }
                                                         } else {
                                                             await registerUnit(accessToken, unit.offering_id, unitCategory);
                                                             alert("Unit registered successfully");
@@ -170,8 +175,6 @@ export default function UnitRegistration() {
                     </div>
                 )}
             </div>
-
-            <div></div>
         </>
     )
 }

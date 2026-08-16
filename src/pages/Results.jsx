@@ -45,9 +45,7 @@ export default function Results() {
     useEffect(() => {
         async function fetchResults(){
             try{
-                const studentId = student.studentProfile.student_id;
-                console.log("Id: ", studentId);
-                const resultsData = await getResults(studentId, accessToken);
+                const resultsData = await getResults(student.studentProfile.student_id, accessToken);
                 // console.log("Results: ", resultsData);
                 setResults(resultsData.data);
             } catch(error){
@@ -101,7 +99,6 @@ export default function Results() {
                         onClick={(e) => {
                             if (!selectedOption) return;
 
-                            // General implementation since data is not well normalised and structured
                             if(selectedOption){
                                 // Filter results
                                 Object.entries(results?.semestersResults).forEach(([semester, result]) => {
@@ -119,47 +116,47 @@ export default function Results() {
                 </div>
 
                 
-                    {openTable && (
-                        <div className="flex flex-col">
-                            <button 
-                                className="mb-1 max-w-1/4 rounded-lg bg-surface px-2 py-2 hover:bg-surface-2 text-muted"
-                                onClick={() => 
-                                    exportPDF(
-                                        filteredResults,
-                                        headers,
-                                        fields,
-                                        "results.pdf"
-                                    )
-                                }
-                            >
-                                <MdDownload className="inline-block mr-2 text-base" />
-                                Export PDF
-                            </button>
+                {openTable && (
+                    <div className="flex flex-col">
+                        <button 
+                            className="mb-1 max-w-1/4 rounded-lg bg-surface px-2 py-2 hover:bg-surface-2 text-muted"
+                            onClick={() => 
+                                exportPDF(
+                                    filteredResults,
+                                    headers,
+                                    fields,
+                                    "results.pdf"
+                                )
+                            }
+                        >
+                            <MdDownload className="inline-block mr-2 text-base" />
+                            Export PDF
+                        </button>
 
-                            <div className="h-70 overflow-y-auto scrollbar-hide rounded-lg border border-border">
-                                <table className="min-w-full divide-y divide-primary border border-collapse border-solid border-border bg-surface">
-                                    <thead className="sticky top-0 z-100 bg-surface-2">
-                                        <tr className="border-border font-geist">
-                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Code</th>
-                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Marks</th>
-                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Grade</th>
+                        <div className="h-70 overflow-y-auto scrollbar-hide rounded-lg border border-border">
+                            <table className="min-w-full divide-y divide-primary border border-collapse border-solid border-border bg-surface">
+                                <thead className="sticky top-0 z-100 bg-surface-2">
+                                    <tr className="border-border font-geist">
+                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Code</th>
+                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Marks</th>
+                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {filteredResults.map((result, index) => (
+                                        <tr key={index} className="border-border font-geist">
+                                            <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.unit_code}</td>
+                                            <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.unit_name}</td>
+                                            <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.result_marks}</td>
+                                            <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.result_grade}</td>
                                         </tr>
-                                    </thead>
-                                    <tbody>
-                                        {filteredResults.map((result, index) => (
-                                            <tr key={index} className="border-border font-geist">
-                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.unit_code}</td>
-                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.unit_name}</td>
-                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.result_marks}</td>
-                                                <td className="px-6 py-1 text-sm text-muted whitespace-nowrap">{result.result_grade}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
+                                    ))}
+                                </tbody>
+                            </table>
                         </div>
-                    )}
+                    </div>
+                )}
             </div>
         </>
     )
