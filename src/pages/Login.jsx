@@ -1,13 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useAuth } from "../components/context/AuthContext.jsx"
+import { useAuth } from "../components/context/AuthContext.jsx";
+import login from "../api/login.js";
 
 export default function Login() {
     const [formData, setFormData] = useState({email: "", password: ""});
     const [errors, setErrors] = useState({});
     const [isLoading, setIsLoading] = useState(false);
 
-    const { login } = useAuth();
+    const { loginUser } = useAuth();
     const navigate = useNavigate();
     
     const validateForm = () => {
@@ -44,28 +45,9 @@ export default function Login() {
             setIsLoading((prev) => !prev);
             setErrors({});
 
-            const response = await fetch("http://localhost:5001/auth/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    email: formData.email,
-                    password: formData.password,
-                }),
-            });
-
-            const data = await response.json();
-
-            if(!response.ok) {
-                setErrors({
-                    form: data.message || "Invalid admission number or password."
-                });
-
-                return;
-            }
-
-            login(data.user, data.accessToken);
+            // Hit the login route
+            const data = await login(formData.email, formData.password);
+            loginUser(data.user, data.accessToken);
 
             // console.log("Logged in user:", data);
 

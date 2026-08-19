@@ -7,9 +7,10 @@ export async function getHostels(accessToken) {
             },
         })
 
-        if(!response.ok) throw new Error;
+        const data = await response.json();
+        if(!response.ok) throw new Error(data.message);
 
-        return response.json();
+        return data;
     } catch(error) {
         console.error("Error fetching hostels", error)
         throw error;

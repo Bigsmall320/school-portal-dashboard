@@ -5,11 +5,11 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(() => {
         const storedUser = localStorage.getItem("user");
-        return storedUser ? JSON.parse(storedUser) : null;
+        return (storedUser && storedUser !== "undefined") ? JSON.parse(storedUser) : null;
     });
     const [accessToken, setAccessToken] = useState(() => localStorage.getItem("accessToken"));
 
-    const login = (userData, token) => {
+    const loginUser = (userData, token) => {
         localStorage.setItem("accessToken", token);
         localStorage.setItem("user", JSON.stringify(userData));
 
@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }) => {
         setAccessToken(token);
     }
 
-    const logout = () => {
+    const logoutUser = () => {
         localStorage.removeItem("accessToken");
         localStorage.removeItem("user");
 
@@ -31,8 +31,8 @@ export const AuthProvider = ({ children }) => {
                 user,
                 accessToken,
                 isAuthenticated: !!accessToken,
-                login,
-                logout
+                loginUser,
+                logoutUser
             }}
         >
             {children}

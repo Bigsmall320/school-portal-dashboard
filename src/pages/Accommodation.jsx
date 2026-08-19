@@ -92,7 +92,7 @@ export default function Accommodation() {
                             openTable ? setOpenTable(false) : setOpenTable(true)
                         }}
                     >
-                        Get Units
+                        Get Hostels
                     </button>
                 </div>
             
