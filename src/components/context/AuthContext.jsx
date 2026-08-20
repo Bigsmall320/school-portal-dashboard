@@ -9,7 +9,7 @@ export const AuthProvider = ({ children }) => {
     });
     const [accessToken, setAccessToken] = useState(() => localStorage.getItem("accessToken"));
 
-    const loginUser = (userData, token) => {
+    const updateAuth = (userData, token) => {
         localStorage.setItem("accessToken", token);
         localStorage.setItem("user", JSON.stringify(userData));
 
@@ -31,8 +31,8 @@ export const AuthProvider = ({ children }) => {
                 user,
                 accessToken,
                 isAuthenticated: !!accessToken,
-                loginUser,
-                logoutUser
+                logoutUser,
+                updateAuth
             }}
         >
             {children}

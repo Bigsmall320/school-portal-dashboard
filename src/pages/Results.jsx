@@ -12,7 +12,7 @@ export default function Results() {
     const [filteredResults, setFilteredResults] = useState([]);
     const [selectedOption, setSelectedOption] = useState("");
     const [openTable, setOpenTable] = useState(false);
-    const { accessToken } = useAuth();
+    const { accessToken, updateAuth } = useAuth();
 
     const headers = [
         "Code",
@@ -30,7 +30,7 @@ export default function Results() {
     useEffect(() => {
         async function fetchStudent(){
             try{
-                const studentData = await getStudent(accessToken);
+                const studentData = await getStudent(accessToken, updateAuth);
                 // console.log("Student: ", studentData);
                 setStudent(studentData.data);
 
@@ -45,7 +45,7 @@ export default function Results() {
     useEffect(() => {
         async function fetchResults(){
             try{
-                const resultsData = await getResults(student.studentProfile.student_id, accessToken);
+                const resultsData = await getResults(student.studentProfile.student_id, accessToken, updateAuth);
                 // console.log("Results: ", resultsData);
                 setResults(resultsData.data);
             } catch(error){

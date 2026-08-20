@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 // and the current user.
 export default function Header() {
   const { user } = useAuth();
-  console.log("Header User: ", user);
+  // console.log("Header User: ", user);
 
   return (
     <header className="flex h-16 shrink-0 items-center justify-end border-b border-border bg-surface px-6">

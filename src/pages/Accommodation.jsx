@@ -7,7 +7,6 @@ import {useState, useEffect} from 'react'
 import { useAuth } from '../components/context/AuthContext.jsx'
 
 export default function Accommodation() {
-    const [accommodation, setAccommodation] = useState([]);
     const [hostels, setHostels] = useState([]);
     const [vacancy, setVacancy] = useState([]);
     const [filteredVacancy, setFilteredVacancy] = useState([]);
@@ -15,18 +14,17 @@ export default function Accommodation() {
     const [selectedOption, setSelectedOption] = useState("");
     const [openTable, setOpenTable] = useState(false);
     const [showModal, setShowModal] = useState(false);
-    const { user, accessToken } = useAuth();
+    const { user, accessToken, updateAuth } = useAuth();
  
     useEffect(() => {
         async function fetchHostels(){
             try{
-                const hostelData = await getHostels(accessToken);
+                const hostelData = await getHostels(accessToken, updateAuth);
                 // console.log('Accommodation: ', hostelData);
-                setAccommodation(hostelData.data);
                 setHostels(hostelData.data.hostels);
                 setVacancy(hostelData.data.rooms);
             } catch(error) {
-                console.log("Error fetching hostel data");
+                console.log("Error fetching hostel data: ",error);
             }
         }
 
@@ -157,7 +155,7 @@ export default function Accommodation() {
                                             onClick={ async(e) => {
                                                 if(confirm("Confirm room booking?")) {
                                                     try{
-                                                        await bookHostels(accessToken, user.id, modal.room_id)
+                                                        await bookHostels(accessToken, updateAuth, user.id, modal.room_id)
                                                         alert("Accommodation booked successfully.") 
                                                     } catch(error) {
                                                         if(error.status === 409) {

@@ -8,7 +8,7 @@ export default function Login() {
     const [errors, setErrors] = useState({});
     const [isLoading, setIsLoading] = useState(false);
 
-    const { loginUser } = useAuth();
+    const { updateAuth } = useAuth();
     const navigate = useNavigate();
     
     const validateForm = () => {
@@ -47,7 +47,7 @@ export default function Login() {
 
             // Hit the login route
             const data = await login(formData.email, formData.password);
-            loginUser(data.user, data.accessToken);
+            updateAuth(data.user, data.accessToken);
 
             // console.log("Logged in user:", data);
 

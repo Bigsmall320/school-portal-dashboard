@@ -1,21 +1,13 @@
-const url = "http://localhost:5001/registration"
+import apiFetch from './apiFetch.js';
 
-export default async function getUnits(accessToken){
-    try{
-        const response = await fetch("http://localhost:5001/registration", {
-            method: "GET",
-            headers: {
-                Authorization: `Bearer ${accessToken}`
-            },
-        });
-
-        if (!response.ok){
-            throw new Error('failed to get units');
-        }
-
-        return await response.json();
-    } catch(error) {
-        console.log('Error fetching units', error)
-        throw error;
+export default async function getUnits(accessToken, updateAuth){
+    const url = "http://localhost:5001/registration";
+    const options = {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${accessToken}`
+        },
     }
+
+    return await apiFetch(url, options, updateAuth);
 }

@@ -11,13 +11,13 @@ export default function UnitRegistration() {
     const [units, setUnits] = useState([]);
     const [filteredUnits, setFilteredUnits] = useState([]);
     const [openTable, setOpenTable] = useState(false);
-    const { accessToken } = useAuth();
+    const { accessToken, updateAuth } = useAuth();
     const [unitCategory, setUnitCategory] = useState("");
 
     useEffect(() => {
         async function fetchUnits(){
             try {
-                const unitsData = await getUnits(accessToken);
+                const unitsData = await getUnits(accessToken, updateAuth);
                 // console.log("Units: ", unitsData);
                 setUnits(unitsData.data);
             } catch(error) {
@@ -132,13 +132,13 @@ export default function UnitRegistration() {
                                                         if(isRegistered) {
                                                             const result = confirm("Are you sure you want to drop this unit?");
                                                             if(result) {
-                                                                await dropUnit(accessToken, unit.offering_id);
+                                                                await dropUnit(accessToken, updateAuth, unit.offering_id);
                                                                 alert("Unit dropped successfully.");
                                                             } else {
                                                                 alert("Unit retained successfully.");
                                                             }
                                                         } else {
-                                                            await registerUnit(accessToken, unit.offering_id, unitCategory);
+                                                            await registerUnit(accessToken, updateAuth, unit.offering_id, unitCategory);
                                                             alert("Unit registered successfully");
                                                         }
 

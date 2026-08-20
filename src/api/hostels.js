@@ -1,46 +1,30 @@
-export async function getHostels(accessToken) {
-    try{
-        const response = await fetch("http://localhost:5001/accommodation", {
-            method: "GET",
-            headers: {
-                Authorization: `Bearer ${accessToken}`
-            },
-        })
+import apiFetch from './apiFetch.js'
 
-        const data = await response.json();
-        if(!response.ok) throw new Error(data.message);
-
-        return data;
-    } catch(error) {
-        console.error("Error fetching hostels", error)
-        throw error;
+export async function getHostels(accessToken, updateAuth) {
+    const url = "http://localhost:5001/accommodation";
+    const options = {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${accessToken}`
+        }
     }
+
+    return await apiFetch(url, options, updateAuth);
 }
 
-export async function bookHostels(accessToken, studentId, roomId) {
-    try{
-        const  response  = await fetch("http://localhost:5001/accommodation/apply", {
-            method: "POST",
-            headers: {
-                Authorization: `Bearer ${accessToken}`,
-                "content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                studentId: studentId,
-                roomId: roomId
-            }),
-        })
-
-        const data = await response.json();
-        if(!response.ok) {
-            const error = new Error(data.message);
-            error.status = response.status
-            throw error;
+export async function bookHostels(accessToken, updateAuth, studentId, roomId) {
+    const url = "http://localhost:5001/accommodation/apply";
+    const options = {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "content-Type": "application/json"
+        },
+        body: {
+            studentId: studentId,
+            roomId: roomId
         }
-
-        return data;
-    } catch (error) {
-        console.error("Error booking hostels", error)
-        throw error;
     }
+
+    return await apiFetch(url, options, updateAuth);
 } 

@@ -11,7 +11,7 @@ import exportCSV from "../utils/exportCSV.js"
 
 export default function Financials() {
     const [payments, setPayments] = useState([]);
-    const { accessToken } = useAuth();
+    const { accessToken, updateAuth } = useAuth();
 
     const headers = [
         "Receipt",
@@ -40,7 +40,7 @@ export default function Financials() {
     useEffect(() => {
         async function fetchPayments() {
             try {
-                const paymentsData = await getPayments(accessToken);
+                const paymentsData = await getPayments(accessToken, updateAuth);
                 // console.log("Payments: ",paymentsData);
                 setPayments(paymentsData.data.paymentHistory);
             } catch (error) {

@@ -25,12 +25,12 @@ import {
 
 export default function Dashboard() {
   const [student, setStudent] = useState(null);
-  const { accessToken } = useAuth();
+  const { accessToken, updateAuth } = useAuth();
   
   useEffect(() => {
     async function fetchStudent() {
       try {
-        const studentData = await getStudent(accessToken);
+        const studentData = await getStudent(accessToken, updateAuth);
         setStudent(studentData.data);
       } catch (error) {
         console.error('Error fetching student data:', error);
