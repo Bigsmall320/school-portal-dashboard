@@ -1,12 +1,13 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import sidebarMenu from '../../data/sidebarMenu.js'
 import { useState } from 'react'
+import { useAuth } from '../context/AuthContext.jsx'
+import logout from '../../api/logout.js'
 
-// Left navigation rail. NavLink automatically applies an "active" state
-// to the link whose `to` matches the current URL. Follows the theme:
-// light panel in light mode, dark grey in dark mode.
 export default function Sidebar() {
   const [openMenu, setOpenMenu] = useState(null);
+  const { logoutUser } = useAuth();
+  const navigate = useNavigate();
 
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r border-border bg-surface">
@@ -87,7 +88,23 @@ export default function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-border px-6 py-4 text-xs text-muted">
+      <div className="flex flex-col border-t border-border px-6 py-4 text-xs text-muted">
+        <button
+          type="button"
+          className="flex justify-start m-1 rounded-lg px-4 py-2 max-w-3/4 bg-primary-soft hover:bg-[#331b0a]"
+          onClick={async() => {
+            if(logout()) {
+              await logoutUser();
+              return navigate("/");
+            } 
+
+            <span className="mt-1 text-sm text-red-500 block">
+            Unable to logout. please retry later.
+            </span>
+          }}
+        >
+          Log out
+        </button>
         Student Portal · v0.1.0
       </div>
     </aside>

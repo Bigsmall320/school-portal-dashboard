@@ -98,6 +98,7 @@ export default function Login() {
                         type="email"
                         name="email"
                         placeholder="johndoe@example.com"
+                        autoComplete="on"
                         required
                         value={formData.email || ""}
                         onChange={handleChange}
@@ -123,6 +124,7 @@ export default function Login() {
                         type="password"
                         name="password"
                         placeholder="Enter your password"
+                        autoComplete="on"
                         required
                         min-length={8}
                         max-length={16}
