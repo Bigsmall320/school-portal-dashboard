@@ -4,7 +4,7 @@ export default function exportCSV(
     fields,
     filename = "records.csv"
 ) {
-    // Check if there is data to export
+    
     if (!data || data.length === 0) {
         alert("No records available to export.");
         return;

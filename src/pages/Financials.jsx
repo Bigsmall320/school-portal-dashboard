@@ -20,10 +20,10 @@ export default function Financials() {
         "Amount"
     ]
     const fields = [
-        "receipt",
-        "date",
-        "method",
-        "amount"
+        "receipt_number",
+        "payment_date",
+        "payment_method",
+        "payment_amount"
     ]
 
     const {
