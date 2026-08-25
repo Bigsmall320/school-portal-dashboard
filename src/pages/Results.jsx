@@ -46,7 +46,7 @@ export default function Results() {
         async function fetchResults(){
             try{
                 const resultsData = await getResults(student.studentProfile.student_id, accessToken, updateAuth);
-                // console.log("Results: ", resultsData);
+                console.log("Results: ", resultsData);
                 setResults(resultsData.data);
             } catch(error){
                 console.log('Error fetching results', error);

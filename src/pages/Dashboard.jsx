@@ -1,36 +1,30 @@
 import PageHeader from '../components/ui/PageHeader.jsx'
-import Placeholder from '../components/ui/Placeholder.jsx'
 import Card from '../components/ui/card.jsx'
 import getStudent from '../api/student.js'
+import getResults from '../api/results.js'
 import { useAuth } from '../components/context/AuthContext.jsx';
 import { useEffect, useState } from 'react'
 import ResultsLineChart from '../components/ui/ResultsLineChart.jsx'
 import Biodata from '../components/ui/Biodata.jsx'
 import {
-  MdDashboard,
   MdPerson,
   MdLibraryBooks,
   MdAssignmentTurnedIn,
   MdReportProblem,
-  MdAssignment,
-  MdPayment,
-  MdApartment,
-  MdCalendarMonth,
-  MdNotifications,
-  MdSettings,
-  MdAnalytics,
-  MdDownload
+  MdAnalytics
 } from "react-icons/md";
 
 
 export default function Dashboard() {
   const [student, setStudent] = useState(null);
+  const [ resultsSummary, setResultsSummary ] = useState([]);
   const { accessToken, updateAuth } = useAuth();
   
   useEffect(() => {
     async function fetchStudent() {
       try {
         const studentData = await getStudent(accessToken, updateAuth);
+        // console.log("Student: ", studentData);
         setStudent(studentData.data);
       } catch (error) {
         console.error('Error fetching student data:', error);
@@ -40,7 +34,28 @@ export default function Dashboard() {
     fetchStudent();
   }, [accessToken]);
 
-  const resultsSummary = student?.resultsSummary?.semesterPerformance ?? [];
+  useEffect(() => {
+      async function fetchResults(){
+          try{
+              const resultsData = await getResults(student.studentProfile.student_id, accessToken, updateAuth);
+              // console.log("Results: ", resultsData);
+              setResultsSummary(resultsData.data.GPA);
+          } catch(error){
+              console.log('Error fetching results', error);
+          }
+      }
+
+      if(student) {
+          fetchResults();
+      }
+  }, [student, accessToken])
+
+
+  const summary = Object.entries(resultsSummary).map(([key, value]) => {
+    return {semester: key, gpa: value}
+  });
+
+  // console.log("Result Summary: ", summary);
 
   return (
     <>
@@ -95,7 +110,7 @@ export default function Dashboard() {
             <h2 className="text-lg font-geist font-light">Results Summary</h2>
           </div>
           {student && (
-            <ResultsLineChart data={resultsSummary} />
+            <ResultsLineChart data={summary} />
           )}
         </Card>
 
