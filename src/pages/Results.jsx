@@ -21,17 +21,17 @@ export default function Results() {
         "Grade"
     ]
     const fields = [
-        "unitCode",
-        "unitName",
-        "marks",
-        "grade"
+        "unit_code",
+        "unit_name",
+        "result_marks",
+        "result_grade"
     ]
 
     useEffect(() => {
         async function fetchStudent(){
             try{
                 const studentData = await getStudent(accessToken, updateAuth);
-                // console.log("Student: ", studentData);
+                console.log("Student: ", studentData);
                 setStudent(studentData.data);
 
             } catch(error) {
@@ -46,7 +46,7 @@ export default function Results() {
         async function fetchResults(){
             try{
                 const resultsData = await getResults(student.studentProfile.student_id, accessToken, updateAuth);
-                console.log("Results: ", resultsData);
+                // console.log("Results: ", resultsData);
                 setResults(resultsData.data);
             } catch(error){
                 console.log('Error fetching results', error);
